@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stranger Things - Nuestra Historia</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Benguiat+Pro&family=Creepster&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 4em;
+            margin: 40px 0;
+            color: #ff0000;
+            text-shadow: 
+                0 0 10px #ff0000,
+                0 0 20px #ff0000,
+                0 0 30px #ff0000,
+                0 0 40px #ff0000;
+            animation: flicker 2s infinite alternate;
+            letter-spacing: 8px;
+        }
+
+        @keyframes flicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% {
+                text-shadow: 
+                    0 0 10px #ff0000,
+                    0 0 20px #ff0000,
+                    0 0 30px #ff0000,
+                    0 0 40px #ff0000;
+            }
+            20%, 24%, 55% {
+                text-shadow: none;
+            }
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.5em;
+            color: #00ff88;
+            margin-bottom: 60px;
+            text-shadow: 0 0 10px #00ff88;
+        }
+
+        .message-wall {
+            background: rgba(20, 20, 20, 0.8);
+            border: 2px solid #ff0000;
+            padding: 40px;
+            margin: 40px 0;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+        }
+
+        .alphabet-lights {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 40px 0;
+        }
+
+        .light {
+            width: 50px;
+            height: 50px;
+            border: 2px solid #666;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            background: #222;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .light.active {
+            background: #ffeb3b;
+            color: #000;
+            box-shadow: 0 0 20px #ffeb3b, 0 0 40px #ffeb3b;
+            border-color: #ffeb3b;
+        }
+
+        .polaroid-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .polaroid {
+            background: #fff;
+            padding: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transform: rotate(-2deg);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .polaroid:nth-child(even) {
+            transform: rotate(2deg);
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 0, 0, 0.6);
+            z-index: 10;
+        }
+
+        .polaroid-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #1a1a1a, #333);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 14px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .polaroid-img:hover::after {
+            content: '📷 Click para cambiar foto';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        .photo-input {
+            display: none;
+        }
+
+        .polaroid-caption {
+            color: #000;
+            text-align: center;
+            margin-top: 10px;
+            font-family: 'Permanent Marker', cursive;
+        }
+
+        .upside-down {
+            background: linear-gradient(180deg, #000 0%, #1a0a0a 50%, #000 100%);
+            padding: 60px 20px;
+            margin: 60px -20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upside-down::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(255, 0, 0, 0.03) 2px,
+                    rgba(255, 0, 0, 0.03) 4px
+                );
+            pointer-events: none;
+        }
+
+        .love-message {
+            text-align: center;
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #ff6b9d;
+            max-width: 800px;
+            margin: 0 auto;
+            text-shadow: 0 0 10px rgba(255, 107, 157, 0.5);
+        }
+
+        .interactive-btn {
+            display: block;
+            margin: 40px auto;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            background: #ff0000;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+            transition: all 0.3s;
+        }
+
+        .interactive-btn:hover {
+            background: #cc0000;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.8);
+            transform: scale(1.05);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .walkie-talkie {
+            background: rgba(50, 50, 50, 0.9);
+            border: 3px solid #888;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+        }
+
+        .walkie-message {
+            font-family: 'Courier New', monospace;
+            color: #00ff88;
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+
+        .static {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5em;
+            }
+            
+            .light {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="container">
+        <h1 class="title">STRANGER THINGS</h1>
+        <p class="subtitle">Nuestra Historia de Amor</p>
+
+        <div class="message-wall">
+            <h2 style="text-align: center; color: #ff0000; margin-bottom: 30px;">MENSAJE DESDE EL OTRO LADO</h2>
+            <div class="alphabet-lights" id="lights"></div>
+            <button class="interactive-btn" onclick="lightUpMessage()">Iluminar Mensaje</button>
+        </div>
+
+        <div class="walkie-talkie">
+            <div class="static">*ksssh* *ksssh*</div>
+            <div class="walkie-message">
+                "¿Me copias? Cambio.<br><br>
+                No necesito el Upside Down para saber que contigo he encontrado otra dimensión...<br>
+                Una donde todo es más brillante, más real, más increíble.<br><br>
+                Tú eres mi Once, mi superpoder, mi conexión con lo extraordinario.<br><br>
+                Cambio y fuera. ❤️"
+            </div>
+            <div class="static">*ksssh* *ksssh*</div>
+        </div>
+
+        <div class="polaroid-section">
+            <div class="polaroid">
+                <div class="polaroid-img" id="photo1" onclick="document.getElementById('input1').click()">
+                    📸 Click aquí para subir foto
+                </div>
+                <input type="file" id="input1" class="photo-input" accept="image/*" onchange="loadPhoto(1, this)">
+                <div class="polaroid-caption">Nuestro primer encuentro</div>
+            </div>
+            <div class="polaroid">
+                <div class="polaroid-img" id="photo2" onclick="document.getElementById('input2').click()">
+                    📸 Click aquí para subir foto
+                </div>
+                <input type="file" id="input2" class="photo-input" accept="image/*" onchange="loadPhoto(2, this)">
+                <div class="polaroid-caption">Momentos juntos</div>
+            </div>
+            <div class="polaroid">
+                <div class="polaroid-img" id="photo3" onclick="document.getElementById('input3').click()">
+                    📸 Click aquí para subir foto
+                </div>
+                <input type="file" id="input3" class="photo-input" accept="image/*" onchange="loadPhoto(3, this)">
+                <div class="polaroid-caption">Maratones ST</div>
+            </div>
+            <div class="polaroid">
+                <div class="polaroid-img" id="photo4" onclick="document.getElementById('input4').click()">
+                    📸 Click aquí para subir foto
+                </div>
+                <input type="file" id="input4" class="photo-input" accept="image/*" onchange="loadPhoto(4, this)">
+                <div class="polaroid-caption">Nuestro futuro</div>
+            </div>
+        </div>
+
+        <div class="upside-down">
+            <h2 style="text-align: center; color: #ff0000; margin-bottom: 40px; font-size: 2em;">
+                EN EL UPSIDE DOWN DE MI CORAZÓN
+            </h2>
+            <div class="love-message">
+                Así como once usó sus poderes para abrir portales entre dimensiones,
+                tú abriste un portal directo a mi corazón.<br><br>
+                
+                No necesito luces de Navidad para comunicarme contigo,
+                porque cada palabra tuya ilumina mi mundo.<br><br>
+                
+                Juntos enfrentamos cualquier Demogorgon que se atraviese,
+                porque nuestro amor es más fuerte que cualquier criatura del Upside Down, Mamasita rica.<br><br>
+                
+                ... y yo nunca te mentiría cuando digo:<br>
+                <strong style="font-size: 1.4em; color: #ffeb3b;">TE AMO EMI</strong>
+            </div>
+        </div>
+
+        <div id="secretMessage" class="hidden">
+            <div class="message-wall" style="margin-top: 60px;">
+                <h2 style="text-align: center; color: #00ff88; margin-bottom: 20px;">
+                    🔓 MENSAJE SECRETO DESBLOQUEADO
+                </h2>
+                <p style="text-align: center; font-size: 1.3em; line-height: 1.8; color: #fff;">
+                    Eres mi Dustin, mi Mike, mi Lucas, mi Will...<br>
+                    Eres todo mi Party.<br><br>
+                    Contigo, cada día es una nueva temporada llena de aventuras.<br>
+                    Y prometí esperarte, como Joyce esperó a Will,<br>
+                    porque sé que tú siempre vales la pena.<br><br>
+                    Nunca me rendiré contigo "TE AMO EMI".<br>
+                    <em style="color: #ff6b9d;">"We're not kids anymore. I mean, what did you think, we were just gonna sit in my basement all day?"</em><br><br>
+                    Vamos a crear nuestra propia historia. 💕
+                </p>
+            </div>
+        </div>
+
+        <button class="interactive-btn" onclick="revealSecret()">Revelar Mensaje Secreto</button>
+
+    </div>
+
+    <script>
+        // Crear estrellas
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Crear luces del alfabeto
+        const message = "TE AMO";
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const lightsContainer = document.getElementById('lights');
+        
+        alphabet.split('').forEach(letter => {
+            const light = document.createElement('div');
+            light.className = 'light';
+            light.textContent = letter;
+            light.dataset.letter = letter;
+            lightsContainer.appendChild(light);
+        });
+
+        function lightUpMessage() {
+            const lights = document.querySelectorAll('.light');
+            lights.forEach(light => light.classList.remove('active'));
+            
+            message.split('').forEach((letter, index) => {
+                if (letter !== ' ') {
+                    setTimeout(() => {
+                        const lightEl = document.querySelector(`.light[data-letter="${letter}"]`);
+                        if (lightEl) {
+                            lightEl.classList.add('active');
+                        }
+                    }, index * 500);
+                }
+            });
+        }
+
+        function revealSecret() {
+            const secret = document.getElementById('secretMessage');
+            secret.classList.remove('hidden');
+            secret.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Objeto para almacenar las fotos en memoria
+        const photoStorage = {
+            photo1: null,
+            photo2: null,
+            photo3: null,
+            photo4: null
+        };
+
+        // Cargar fotos guardadas al iniciar
+        window.addEventListener('load', function() {
+            for (let i = 1; i <= 4; i++) {
+                const savedPhoto = photoStorage['photo' + i];
+                if (savedPhoto) {
+                    const photoDiv = document.getElementById('photo' + i);
+                    photoDiv.style.backgroundImage = `url(${savedPhoto})`;
+                    photoDiv.innerHTML = '';
+                }
+            }
+        });
+
+        // Función para cargar fotos
+        function loadPhoto(photoNumber, input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const photoDiv = document.getElementById('photo' + photoNumber);
+                    const imageData = e.target.result;
+                    
+                    // Mostrar la foto
+                    photoDiv.style.backgroundImage = `url(${imageData})`;
+                    photoDiv.innerHTML = '';
+                    
+                    // Guardar en memoria
+                    photoStorage['photo' + photoNumber] = imageData;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Auto-iluminar mensaje al cargar
+        setTimeout(lightUpMessage, 1000);
+    </script>
+</body>
+</html>
